@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R8 TOOL — Hari Jadhav | pkg install r8s2</title>
+<meta name="description" content="Hari Jadhav R8 Tool — Android R8 shrinker, optimizer aur obfuscator for Termux. Install: pkg install r8s2">
+<meta name="theme-color" content="#06070d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f1a'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'%3ER8%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#06070d;
+    --ink:#e8ecf7;
+    --muted:#8b93a7;
+    --cyan:#22d3ee;
+    --violet:#8b5cf6;
+    --pink:#f0abfc;
+    --gold:#ffd400;
+    --line:rgba(255,255,255,.09);
+    --glass:rgba(255,255,255,.045);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .bg{position:fixed;inset:0;z-index:-2;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:float 18s ease-in-out infinite}
+  .orb.a{width:52vw;height:52vw;left:-14vw;top:-16vw;background:radial-gradient(circle,#0ea5e9,transparent 65%)}
+  .orb.b{width:46vw;height:46vw;right:-12vw;top:8vh;background:radial-gradient(circle,#8b5cf6,transparent 65%);animation-delay:-6s}
+  .orb.c{width:44vw;height:44vw;left:22vw;bottom:-22vw;background:radial-gradient(circle,#ec4899,transparent 65%);animation-delay:-11s}
+  .grid{position:fixed;inset:0;z-index:-1;
+    background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(circle at 50% 20%,#000 0%,transparent 78%);
+    -webkit-mask-image:radial-gradient(circle at 50% 20%,#000 0%,transparent 78%);
+  }
+  @keyframes float{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(3vw,4vh,0) scale(1.08)}}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:56px 22px 80px}
+
+  /* ---------- hero banner ---------- */
+  .hero{text-align:center;position:relative}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:7px 15px;border-radius:999px;
+    border:1px solid var(--line);background:var(--glass);
+    font-size:13px;color:var(--muted);letter-spacing:.4px;
+    backdrop-filter:blur(8px);
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 12px #22c55e;animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+
+  h1.title{
+    margin:26px 0 6px;
+    font-size:clamp(52px,11vw,128px);
+    line-height:.92;
+    font-weight:900;
+    letter-spacing:-2px;
+    background:linear-gradient(100deg,#22d3ee 0%,#60a5fa 28%,#a78bfa 55%,#f0abfc 80%,#22d3ee 100%);
+    background-size:220% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shine 7s linear infinite;
+    filter:drop-shadow(0 0 42px rgba(139,92,246,.35));
+  }
+  @keyframes shine{to{background-position:220% 0}}
+  .sub{
+    margin:0 auto;max-width:620px;color:var(--muted);
+    font-size:clamp(12px,1.6vw,15px);letter-spacing:.42em;text-transform:uppercase;
+  }
+  .rule{height:1px;width:min(720px,86%);margin:26px auto 0;
+    background:linear-gradient(90deg,transparent,rgba(34,211,238,.65),rgba(240,171,252,.65),transparent)}
+
+  /* ---------- owner strip ---------- */
+  .owner{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0 0}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:12px;
+    border:1px solid var(--line);background:var(--glass);font-size:14px;text-decoration:none;
+    color:var(--ink);transition:transform .18s ease,border-color .18s ease,background .18s ease}
+  .chip:hover{transform:translateY(-2px);border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.08)}
+  .chip .k{color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+  .chip.owner-chip{border-color:rgba(255,212,0,.35);background:rgba(255,212,0,.07)}
+  .chip.owner-chip b{color:var(--gold)}
+
+  /* ---------- terminal ---------- */
+  .terminal{
+    margin:44px auto 0;max-width:820px;border-radius:16px;overflow:hidden;
+    border:1px solid var(--line);background:linear-gradient(180deg,rgba(13,17,28,.96),rgba(8,11,19,.96));
+    box-shadow:0 30px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.02) inset;
+  }
+  .bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);
+    background:rgba(255,255,255,.025)}
+  .lights{display:flex;gap:7px}
+  .lights i{width:11px;height:11px;border-radius:50%;display:block}
+  .lights i:nth-child(1){background:#ff5f57}.lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
+  .bar span{font-size:12px;color:var(--muted);margin-left:8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .screen{
+    padding:20px 18px 26px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:13.5px;line-height:1.75;min-height:330px;white-space:pre-wrap;word-break:break-word;
+  }
+  .screen .ln{display:block}
+  .c-dim{color:#6b7280}.c-cyan{color:var(--cyan)}.c-violet{color:#a78bfa}.c-pink{color:var(--pink)}
+  .c-gold{color:var(--gold)}.c-ok{color:#34d399}.c-red{color:#f87171}
+  .cursor{display:inline-block;width:8px;height:15px;background:var(--cyan);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .progress{margin:6px 0 2px;color:var(--muted)}
+  .bar-track{display:inline-block;width:min(300px,46vw);height:8px;border-radius:6px;background:rgba(255,255,255,.09);
+    vertical-align:middle;overflow:hidden;margin:0 10px}
+  .bar-fill{display:block;height:100%;width:0;border-radius:6px;
+    background:linear-gradient(90deg,#22d3ee,#8b5cf6,#f0abfc);transition:width .18s linear}
+  .spin{display:inline-block;width:12px;color:var(--cyan)}
+
+  /* ---------- install card ---------- */
+  .install{margin:40px auto 0;max-width:820px;border-radius:16px;border:1px solid rgba(34,211,238,.28);
+    background:linear-gradient(180deg,rgba(34,211,238,.09),rgba(139,92,246,.06));padding:22px}
+  .install h2{margin:0 0 4px;font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}
+  .install p{margin:0 0 14px;color:var(--muted);font-size:14px}
+  .cmd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    background:#05070c;border:1px solid var(--line);border-radius:12px;padding:13px 15px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+  .cmd code{color:#e8ecf7;flex:1;min-width:180px;word-break:break-all}
+  .cmd code .prompt{color:var(--violet)}
+  button.copy{border:1px solid rgba(34,211,238,.45);background:rgba(34,211,238,.12);color:#c8f7ff;
+    padding:8px 14px;border-radius:9px;font-size:13px;cursor:pointer;transition:.18s;font-family:inherit}
+  button.copy:hover{background:rgba(34,211,238,.22)}
+  button.copy.done{background:rgba(52,211,153,.18);border-color:rgba(52,211,153,.5);color:#a7f3d0}
+
+  /* ---------- features ---------- */
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:44px 0 0}
+  .card{border:1px solid var(--line);background:var(--glass);border-radius:14px;padding:18px;
+    backdrop-filter:blur(6px);transition:transform .18s,border-color .18s}
+  .card:hover{transform:translateY(-3px);border-color:rgba(139,92,246,.45)}
+  .card h3{margin:0 0 6px;font-size:15px;color:#dbeafe}
+  .card p{margin:0;color:var(--muted);font-size:13.5px}
+  .card code{color:var(--cyan);font-size:12.5px}
+
+  footer{margin-top:56px;text-align:center;color:var(--muted);font-size:13px}
+  footer a{color:var(--cyan);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  @media (max-width:560px){
+    .wrap{padding:36px 16px 60px}
+    .screen{font-size:12px;min-height:300px}
+    h1.title{letter-spacing:-1px}
+  }
+</style>
+</head>
+<body>
+<div class="bg"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
+<div class="grid"></div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="badge"><span class="dot"></span> Termux ready · v1.0.0 · free</div>
+    <h1 class="title">R8&nbsp;TOOL</h1>
+    <p class="sub">Android Shrinker &amp; Obfuscator</p>
+    <div class="rule"></div>
+
+    <div class="owner">
+      <span class="chip owner-chip"><span class="k">Owner</span><b>Hari Jadhav</b></span>
+      <a class="chip" href="https://t.me/nullkrishn" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 4 3 11l5 2 2 5 3-4 5 3 3-13Z" stroke="#22d3ee" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        <span class="k">Telegram</span> nullkrishn
+      </a>
+      <a class="chip" href="https://instagram.com/_krishn._02" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5.5" stroke="#f0abfc" stroke-width="1.7"/><circle cx="12" cy="12" r="4.2" stroke="#f0abfc" stroke-width="1.7"/><circle cx="17.2" cy="6.9" r="1.2" fill="#f0abfc"/></svg>
+        <span class="k">Instagram</span> _krishn._02
+      </a>
+    </div>
+  </header>
+
+  <section class="terminal" aria-label="install demo">
+    <div class="bar">
+      <div class="lights"><i></i><i></i><i></i></div>
+      <span>termux — r8s2 installer</span>
+    </div>
+    <div class="screen" id="screen"></div>
+  </section>
+
+  <section class="install">
+    <h2>Install</h2>
+    <p>Ek baar repo add karo, phir normal package ki tarah install/upgrade.</p>
+    <div class="cmd">
+      <code><span class="prompt">$</span> <span id="cmdtext">pkg install r8s2</span></code>
+      <button class="copy" id="copyBtn" type="button">Copy</button>
+    </div>
+    <div class="cmd" style="margin-top:10px">
+      <code><span class="prompt">$</span> echo "deb [trusted=yes] https://rexx-os.github.io/r892/ stable main" &gt; $PREFIX/etc/apt/sources.list.d/r8s2.list &amp;&amp; pkg update &amp;&amp; pkg install r8s2</code>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="card">
+      <h3>Shrink jars</h3>
+      <p><code>r8s2 jar app.jar</code> — code shrink, optimize aur obfuscate ek command me.</p>
+    </div>
+    <div class="card">
+      <h3>Dex banao</h3>
+      <p><code>r8s2 dex app.jar</code> — seedha <code>classes*.dex</code> folder, build ke liye ready.</p>
+    </div>
+    <div class="card">
+      <h3>APK process</h3>
+      <p><code>r8s2 apk app.apk</code> — shrink, repack, zipalign aur sign tak.</p>
+    </div>
+    <div class="card">
+      <h3>Zero setup</h3>
+      <p>Banner, animation aur R8 engine — sab package ke andar. Koi extra download nahi.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Made by <strong style="color:#ffd400">Hari Jadhav</strong> ·
+       <a href="https://github.com/rexx-os/r892">github.com/rexx-os/r892</a></p>
+    <p style="opacity:.6;font-size:12px">R8 engine © Google (Apache-2.0) · launcher, banner, CLI &amp; packaging by Hari Jadhav</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var screen = document.getElementById('screen');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var banner = [
+    ['c-cyan',  '  ██████╗  █████╗     ████████╗ ██████╗  ██████╗ ██╗'],
+    ['c-violet','  ██╔══██╗██╔══██╗    ╚══██╔══╝██╔═══██╗██╔═══██╗██║'],
+    ['c-violet','  ██████╔╝╚█████╔╝       ██║   ██║   ██║██║   ██║██║'],
+    ['c-pink',  '  ██╔══██╗██╔══██╗       ██║   ██║   ██║██║   ██║██║'],
+    ['c-pink',  '  ██║  ██║╚█████╔╝       ██║   ╚██████╔╝╚██████╔╝███████╗'],
+    ['c-gold',  '  ╚═╝  ╚═╝ ╚════╝        ╚═╝    ╚═════╝  ╚═════╝ ╚══════╝']
+  ];
+
+  function line(cls, text) {
+    var el = document.createElement('span');
+    el.className = 'ln ' + (cls || '');
+    el.textContent = text;
+    screen.appendChild(el);
+    return el;
+  }
+
+  function clear() { screen.innerHTML = ''; }
+
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  function typeInto(el, text, speed) {
+    return new Promise(function (resolve) {
+      var i = 0;
+      (function step() {
+        el.textContent = text.slice(0, ++i);
+        if (i < text.length) { setTimeout(step, speed); } else { resolve(); }
+      })();
+    });
+  }
+
+  var frames = ['⠋','⠙','⠹','⠸','⠼','⠴','⠦','⠧','⠇','⠏'];
+
+  async function install() {
+    clear();
+    var l1 = line('', '');
+    var p = document.createElement('span');
+    p.className = 'c-violet';
+    p.textContent = '$ ';
+    l1.appendChild(p);
+    var cmdSpan = document.createElement('span');
+    l1.appendChild(cmdSpan);
+    var cur = document.createElement('span');
+    cur.className = 'cursor';
+    l1.appendChild(cur);
+
+    await typeInto(cmdSpan, 'pkg install r8s2', reduce ? 0 : 55);
+    cur.remove();
+    await wait(320);
+
+    var spinLine = line('progress', '');
+    var spin = document.createElement('span');
+    spin.className = 'spin';
+    spin.textContent = frames[0];
+    var txt = document.createElement('span');
+    txt.className = 'c-dim';
+    txt.textContent = '  Fetching repository...';
+    spinLine.appendChild(spin);
+    spinLine.appendChild(txt);
+
+    var idx = 0;
+    var spinTimer = setInterval(function () {
+      spin.textContent = frames[idx++ % frames.length];
+    }, 80);
+
+    var steps = ['Reading package lists...', 'Fetching r8s2_1.0.0_all.deb (30 MB)...', 'Unpacking r8s2...', 'Setting up r8s2...'];
+    for (var s = 0; s < steps.length; s++) {
+      txt.textContent = '  ' + steps[s];
+      await wait(reduce ? 60 : 620);
+    }
+
+    clearInterval(spinTimer);
+    spinLine.remove();
+
+    var track = document.createElement('span');
+    track.className = 'bar-track';
+    var fill = document.createElement('span');
+    fill.className = 'bar-fill';
+    track.appendChild(fill);
+    var pl = line('progress', '');
+    pl.appendChild(track);
+    var pct = document.createElement('span');
+    pct.className = 'c-dim';
+    pl.appendChild(pct);
+
+    for (var i = 0; i <= 100; i += 4) {
+      fill.style.width = i + '%';
+      pct.textContent = ' ' + String(i).padStart(3, ' ') + '%';
+      await wait(reduce ? 8 : 42);
+    }
+    await wait(260);
+
+    line('c-ok', '  ✔ r8s2 installed (1.0.0)');
+    line('c-dim', '  ✔ dependencies: python, openjdk-21');
+    await wait(420);
+
+    var l2 = line('', '');
+    var pp = document.createElement('span');
+    pp.className = 'c-violet';
+    pp.textContent = '$ ';
+    l2.appendChild(pp);
+    var c2 = document.createElement('span');
+    l2.appendChild(c2);
+    await typeInto(c2, 'r8s2', reduce ? 0 : 90);
+    await wait(300);
+
+    line('', '');
+    for (var b = 0; b < banner.length; b++) {
+      line(banner[b][0], banner[b][1]);
+      await wait(reduce ? 20 : 90);
+    }
+    line('', '');
+    line('c-gold', '  OWNER     : HARI JADHAV');
+    line('c-cyan', '  TELEGRAM  : t.me/nullkrishn');
+    line('c-pink', '  INSTAGRAM : @_krishn._02');
+    line('', '');
+    var last = line('c-dim', '  ready → r8s2 jar app.jar');
+    var c3 = document.createElement('span');
+    c3.className = 'cursor';
+    last.appendChild(c3);
+
+    await wait(3200);
+    install();
+  }
+
+  var btn = document.getElementById('copyBtn');
+  btn.addEventListener('click', function () {
+    var text = 'pkg install r8s2';
+    var done = function () {
+      btn.textContent = 'Copied';
+      btn.classList.add('done');
+      setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, done);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+  });
+
+  install();
+})();
+</script>
+</body>
+</html>
