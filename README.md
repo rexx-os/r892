@@ -1,4 +1,4 @@
-# R8 TOOL - Hari Jadhav
+# R8 TOOL -
 
 <p align="center">
   <img src="assets/banner.svg" alt="R8 TOOL - Hari Jadhav" width="820">
