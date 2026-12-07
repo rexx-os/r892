@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>R8 TOOL —</title>
+<title>R8 TOOL — R8 shrinker for Termux</title>
 <meta name="description" content="Android R8 shrinker, optimizer & obfuscator for Termux. pkg install r8s2">
 <meta name="theme-color" content="#07080f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -247,8 +247,8 @@ h1.hero-title .glyph{
 .term-body{
   padding:20px 18px 24px;
   font-size:12.5px;line-height:1.8;
-  min-height:360px;
-  overflow:hidden;
+  height:360px;
+  overflow-y:auto;overflow-x:hidden;
 }
 /* terminal color helpers */
 .t-dim{color:#3d4a6b}.t-cyan{color:var(--cyan)}.t-violet{color:var(--violet-l)}
@@ -341,14 +341,14 @@ h1.hero-title .glyph{
   padding:9px 16px 0;
 }
 .cmd-row{
-  display:flex;align-items:center;gap:12px;
+  display:flex;align-items:center;
   padding:11px 16px 13px;
   flex-wrap:wrap;gap:10px;
 }
 .cmd-text{
   flex:1;min-width:0;
   font-family:var(--mono);font-size:13.5px;
-  color:var(--ink);word-break:break-all;
+  color:var(--ink);overflow-wrap:anywhere;
 }
 .cmd-text .ps{color:var(--violet-l)}
 .cmd-text .kw{color:var(--cyan)}
@@ -516,7 +516,7 @@ footer{
     </a>
     <a class="nav-pill" href="#install">
       <span class="live"></span>
-      v1.0.0 · free
+      v1.0.1 · free
     </a>
   </div>
 </nav>
@@ -536,7 +536,7 @@ footer{
     <div class="hero-actions">
       <a href="#install" class="btn btn-primary">
         <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M12 3v14m-7-7 7 7 7-7" stroke="#07080f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        curl -sL https://raw.githubusercontent.com/rexx-os/r892/main/install.sh | bash
+        Install karo
       </a>
       <a href="https://github.com/rexx-os/r892" target="_blank" class="btn btn-ghost">
         <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.9c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -589,6 +589,16 @@ footer{
     <div class="cmd-row">
       <div class="cmd-text">
         <span class="ps">$ </span><span class="kw">pkg install</span> r8s2
+      </div>
+      <button class="copy-btn" data-copy="pkg install r8s2">Copy</button>
+    </div>
+  </div>
+
+  <div class="cmd-block">
+    <div class="cmd-label">ONE-LINER (installer script)</div>
+    <div class="cmd-row">
+      <div class="cmd-text">
+        <span class="ps">$ </span>curl -sL https://raw.githubusercontent.com/rexx-os/r892/main/install.sh | bash
       </div>
       <button class="copy-btn" data-copy="curl -sL https://raw.githubusercontent.com/rexx-os/r892/main/install.sh | bash">Copy</button>
     </div>
@@ -682,7 +692,7 @@ footer{
     R8 engine © Google (Apache-2.0) · CLI, banner &amp; packaging by Hari Jadhav<br>
     <a href="https://github.com/rexx-os/r892">github.com/rexx-os/r892</a>
   </div>
-  <div class="footer-right">R8 TOOL v1.0.0</div>
+  <div class="footer-right">R8 TOOL v1.0.1 · 07-12-2026</div>
 </footer>
 
 </div><!-- /site -->
@@ -703,15 +713,6 @@ footer{
     ['t-pink',   '  ██║  ██║╚█████╔╝ '],
     ['t-gold',   '  ╚═╝  ╚═╝ ╚════╝  ']
   ];
-  var BANNER2 = [
-    ['t-cyan',   ' ████████╗ ██████╗  ██████╗ ██╗'],
-    ['t-violet', ' ╚══██╔══╝██╔═══██╗██╔═══██╗██║'],
-    ['t-violet', '    ██║   ██║   ██║██║   ██║██║'],
-    ['t-pink',   '    ██║   ██║   ██║██║   ██║██║'],
-    ['t-pink',   '    ██║   ╚██████╔╝╚██████╔╝███████╗'],
-    ['t-gold',   '    ╚═╝    ╚═════╝  ╚═════╝ ╚══════╝']
-  ];
-
   function wait(ms){ return new Promise(function(r){setTimeout(r, reduce ? 1 : ms);}) }
 
   function span(cls,text){
@@ -819,12 +820,11 @@ footer{
 
     line('');
 
-    // banner split
+    // banner
     for(var b=0;b<BANNER.length;b++){
       var row = document.createElement('div');
-      row.style.display='flex';
+      row.style.whiteSpace='pre';
       row.appendChild(span(BANNER[b][0], BANNER[b][1]));
-      row.appendChild(span(BANNER2[b][0], BANNER2[b][1]));
       T.appendChild(row);
       await wait(reduce ? 5 : 80);
     }
@@ -853,22 +853,31 @@ footer{
 ═══════════════════════════════════════ */
 document.querySelectorAll('.copy-btn').forEach(function(btn){
   btn.addEventListener('click', function(){
-    var text = btn.dataset.copy;
-    var done = function(){
-      btn.textContent = '✓ Copied';
-      btn.classList.add('ok');
+    var text = btn.dataset.copy || '';
+    var reset = function(label){
+      btn.textContent = label;
       setTimeout(function(){ btn.textContent='Copy'; btn.classList.remove('ok'); }, 1800);
     };
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done, done);
-    } else {
+    var done = function(){ btn.classList.add('ok'); reset('✓ Copied'); };
+    var failed = function(){ reset('✗ Failed'); };
+
+    var legacyCopy = function(){
       var ta = document.createElement('textarea');
       ta.value = text;
+      ta.setAttribute('readonly','');
+      ta.style.position='fixed';ta.style.top='-9999px';
       document.body.appendChild(ta);
       ta.select();
-      try{ document.execCommand('copy'); }catch(e){}
+      var ok = false;
+      try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
       document.body.removeChild(ta);
-      done();
+      ok ? done() : failed();
+    };
+
+    if(navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(done, legacyCopy);
+    } else {
+      legacyCopy();
     }
   });
 });
