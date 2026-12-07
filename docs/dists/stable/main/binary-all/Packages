@@ -1,0 +1,14 @@
+Package: r8s2
+Version: 1.0.0
+Architecture: all
+Maintainer: Hari Jadhav
+Installed-Size: 39673
+Depends: python, openjdk-21
+Filename: pool/main/r/r8s2/r8s2_1.0.0_all.deb
+Size: 31040552
+MD5sum: 62adbfbcc9a2ac54a8e1fbba0d4c4cc7
+SHA256: 2bfc29f2c92684a89ef29d3aad4ec35249cf35c23e891fa9e644cb5492cf052a
+Section: devel
+Priority: optional
+Homepage: https://github.com/rexx-os/r892
+Description: Hari Jadhav R8 Tool - Android R8 shrinker, optimizer aur obfuscator. Banner, animation aur R8 engine ek hi package me.
