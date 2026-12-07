@@ -1,7 +1,7 @@
-# R8 TOOL -
+# R8 TOOL - Hari Jadhav
 
 <p align="center">
-  <img src="assets/banner.svg" alt="R8 TOOL - Hari Jadhav" width="820">
+  <img src="assets/banner.png" alt="R8 TOOL - Hari Jadhav" width="820">
 </p>
 
 <p align="center">
@@ -32,7 +32,7 @@ curl -sL https://raw.githubusercontent.com/rexx-os/r892/main/install.sh | bash
 Ya manually:
 
 ```bash
-echo "deb [trusted=yes] https://rexx-os.github.io/r892/ stable main" \
+echo "deb [trusted=yes] https://rexx-os.github.io/r892/docs/ stable main" \
   > $PREFIX/etc/apt/sources.list.d/r8s2.list
 pkg update && pkg install r8s2
 ```
@@ -45,7 +45,7 @@ pkg upgrade r8s2      # update
 pkg uninstall r8s2    # remove
 ```
 
-Website: **https://rexx-os.github.io/r892/**
+Website: **https://rexx-os.github.io/r892/docs/**
 
 ## Use
 
